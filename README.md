@@ -4,19 +4,21 @@ CENG313 Data Science Course Project — WSDM Cup Multilingual Chatbot Arena.
 
 ## Team
 
-- Group ID: 26
-- Member 1: Muhammet Kağan Kürkçü — 23118080061
-- Member 2: Ömer Coşar — 23118080069
+- **Group ID:** 26
+- **Member 1:** Muhammet Kağan Kürkçü
+- **Member 2:** Ömer Coşar
 
 ## Competition
 
 [WSDM Cup - Multilingual Chatbot Arena](https://www.kaggle.com/competitions/wsdm-cup-multilingual-chatbot-arena)
 
-The Kaggle competition was already closed at the time of this project. Therefore, an official Kaggle leaderboard score could not be obtained. Furthermore, the provided test dataset contains only three records marked as `scored=False`, meaning that these records cannot be evaluated by the official leaderboard.
+The project focuses on exploratory data analysis, text preprocessing, and baseline classification using the WSDM Cup Multilingual Chatbot Arena dataset.
 
-For this reason, model performance was evaluated using a held-out validation set. The reported validation metrics represent our local evaluation results, not an official Kaggle competition score.
+The competition was already closed when this project was conducted. In addition, the provided test dataset contains only three records marked as `scored=False`. Therefore, an official Kaggle leaderboard score could not be obtained.
 
-## Repository structure
+Model performance was evaluated using a held-out validation set. The reported metrics represent our local evaluation results, not an official competition score.
+
+## Repository Structure
 
 ```text
 GROUP26_CENG313/
@@ -25,55 +27,99 @@ GROUP26_CENG313/
 ├── .gitignore
 ├── assignment1_eda_baseline.ipynb
 ├── assignment2_solution.ipynb
+├── submission.csv
 ├── src/
 │   ├── __init__.py
 │   ├── data.py
 │   ├── models.py
 │   └── utils.py
-├── data/          # Local competition data; do not commit data files
-└── submissions/   # Submission files or score evidence, when applicable
+├── data/          # Local competition data; do not commit
+└── submissions/   # Reserved for submission files or score evidence
 ```
 
-## Data setup
+## Data Setup
 
-1. Open the competition page and download the competition data after obtaining access to its rules.
+1. Download the competition dataset from the Kaggle competition page.
 2. Create a local `data/` directory in the repository.
-3. Place the files in that directory using these names:
+3. Place the following files inside it:
    - `train.parquet`
    - `test.parquet`
    - `sample_submission.csv`
-4. Do not commit the competition data files to GitHub. The `.gitignore` file excludes local files under `data/`.
+4. Do not upload competition data files to GitHub.
 
-## Environment setup
+The `.gitignore` file excludes local data files.
 
-Use Python 3.10 or newer, then install the required packages:
+## Environment Setup
+
+Use Python 3.10 or newer.
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## How to run
+## Assignment 1
 
-1. Start Jupyter Notebook or open the notebooks in Google Colab.
-2. Run `assignment1_eda_baseline.ipynb` from top to bottom.
-3. The notebook contains the exploratory data analysis, preprocessing, validation, baseline comparisons, and final test prediction workflow.
-4. The helper modules are located in `src/`.
-
-For local execution, ensure that the data files are available in the `data/` directory. In Google Colab, update the data directory path to the location where the files are stored in Google Drive.
-
-## Assignment 1 results
+Assignment 1 focused on exploratory data analysis, data preprocessing, and baseline classification.
 
 The best evaluated model was an enhanced pairwise TF-IDF Logistic Regression model with response-length features.
 
-- Validation accuracy: **60.05%**
-- Validation macro F1-score: **0.6001**
-- Dummy baseline accuracy: **51.68%**
-- Official Kaggle leaderboard score: **Not available — competition closed and test records are unscored.**
+- **Validation accuracy:** 60.05%
+- **Validation macro F1-score:** 0.6001
+- **Dummy baseline accuracy:** 51.68%
 
-The reported validation metrics come from a single 80/20 stratified group split by prompt. Identical prompts were kept within the same partition to reduce prompt leakage. This is a held-out validation result, not an official competition score.
+These metrics were obtained from a held-out validation split and should not be interpreted as official competition results.
+
+## Assignment 2
+
+Assignment 2 extends the previous work with further exploratory analysis, preprocessing, and model evaluation.
+
+The notebook includes:
+
+- Dataset inspection and exploratory data analysis.
+- Missing and duplicate data handling.
+- Language distribution analysis.
+- Text preprocessing and feature extraction.
+- Baseline model comparisons.
+- Pairwise TF-IDF classification.
+- Enhanced Logistic Regression model.
+- Validation performance evaluation.
+- Predictions for the provided test dataset.
+
+### Model Results
+
+| Model | Accuracy | Macro F1 |
+|---|---:|---:|
+| Dummy Classifier | 51.68% | 0.3407 |
+| TF-IDF + Logistic Regression | 50.84% | 0.5077 |
+| Pairwise TF-IDF + Logistic Regression | 59.18% | 0.5914 |
+| Enhanced Pairwise Logistic Regression | **60.05%** | **0.6001** |
+
+The enhanced model uses pairwise TF-IDF features and response-length difference as an additional feature.
+
+### Test Predictions
+
+The final model generated predictions for the three available test records.
+
+The resulting file is `submission.csv`, containing the required `id` and `winner` columns.
+
+Since the test records are unscored, these predictions could not be evaluated through the official Kaggle leaderboard.
+
+## How to Run
+
+1. Clone the repository.
+2. Download and prepare the competition data as described above.
+3. Install the required dependencies.
+4. Open `assignment2_solution.ipynb` using Jupyter Notebook or Google Colab.
+5. Run the notebook cells in order.
+
+For local execution, make sure the dataset paths in the notebook match your local `data/` directory.
 
 ## Notes
 
-- Training and validation data are used for model evaluation; the three unscored test rows are used only to create the required prediction file.
-- Long-text outliers were retained because they may represent valid prompts or responses.
-- Model preference rates are descriptive and should not be interpreted as absolute model quality.
+- Training and validation data are used for model development and evaluation.
+- The three test records are used only to generate predictions.
+- Validation metrics are local evaluation results, not official Kaggle scores.
+- Identical prompts are kept within the same partition during group-based validation to reduce prompt leakage.
+- Model preference predictions should not be interpreted as absolute measures of model quality.
